@@ -30,6 +30,8 @@
 
 #import "iCadeReaderView.h"
 
+#import <AVFoundation/AVFoundation.h>
+
 #define STRINGIZE(x) #x
 #define STRINGIZE2(x) STRINGIZE(x)
 #define SHADER_STRING(text) @ STRINGIZE2(text)
@@ -290,7 +292,7 @@ const float textureVert[] =
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     if (emuLoopLock) { //Only update these is the core has loaded
         EMU_setFrameSkip((int)[defaults integerForKey:@"frameSkip"]);
-        EMU_enableSound(![defaults boolForKey:@"disableSound"]);
+        EMU_enableSound(![defaults boolForKey:@"disableSound"] && ![[AVAudioSession sharedInstance] secondaryAudioShouldBeSilencedHint]);
         EMU_setSynchMode([defaults boolForKey:@"synchSound"]);
     }
     self.directionalControl.style = [defaults integerForKey:@"controlPadStyle"];
@@ -299,6 +301,12 @@ const float textureVert[] =
         [volumeStealer startStealingVolumeButtonEvents];
     } else {
         [volumeStealer stopStealingVolumeButtonEvents];
+    }
+    
+    if ([defaults boolForKey:@"ignoreMute"]) {
+        [[AVAudioSession sharedInstance] setCategory: AVAudioSessionCategoryPlayback error:nil];
+    } else {
+        [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient error:nil];
     }
     
     [self.view setNeedsLayout];
@@ -649,6 +657,18 @@ const float textureVert[] =
     _speed = speed;
 }
 
+- (void)setLidClosed:(BOOL)closed
+{
+    NSLog(@"Close: %ld", closed);
+    if (closed) {
+        EMU_buttonDown((BUTTON_ID)13);
+        EMU_buttonDown((BUTTON_ID)12);
+    } else {
+        EMU_buttonUp((BUTTON_ID)13);
+        EMU_buttonUp((BUTTON_ID)12);
+    }
+}
+
 - (void)controllerActivated:(NSNotification *)notification {
     if (_controllerContainerView.superview) {
         [_controllerContainerView removeFromSuperview];
@@ -747,7 +767,9 @@ FOUNDATION_EXTERN void AudioServicesPlaySystemSoundWithVibration(unsigned long, 
             [self.profile deselectView];
         }
     } else {
-        [self touchScreenAtPoint:[touches.anyObject locationInView:glkView[1]]];
+        for (UITouch *t in touches) {
+            [self touchScreenAtPoint:[t locationInView:glkView[1]]];
+        }
     }
 }
 
@@ -761,7 +783,9 @@ FOUNDATION_EXTERN void AudioServicesPlaySystemSoundWithVibration(unsigned long, 
             [self.profile handlePan:glkView[1] Location:location state:UIGestureRecognizerStateChanged];
         } 
     } else {
-        [self touchScreenAtPoint:[touches.anyObject locationInView:glkView[1]]];
+        for (UITouch *t in touches) {
+            [self touchScreenAtPoint:[t locationInView:glkView[1]]];
+        }
     }
 }
 

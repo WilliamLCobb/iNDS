@@ -42,8 +42,6 @@
 }
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    [Fabric with:@[[Crashlytics class]]];
-    [[Crashlytics sharedInstance] setObjectValue:@"Starting App" forKey:@"GameTitle"];
     
     [[NSUserDefaults standardUserDefaults] registerDefaults:[NSDictionary dictionaryWithContentsOfFile:[[NSBundle mainBundle] pathForResource:@"Defaults" ofType:@"plist"]]];
     
@@ -54,6 +52,9 @@
     if (![[NSFileManager defaultManager] fileExistsAtPath:self.batteryDir]) {
         [[NSFileManager defaultManager] createDirectoryAtPath:self.batteryDir withIntermediateDirectories:YES attributes:nil error:nil];
     }
+    [Fabric with:@[[Crashlytics class]]];
+    [[Crashlytics sharedInstance] setObjectValue:@"Starting App" forKey:@"GameTitle"];
+    
     return YES;
 }
 
@@ -171,7 +172,7 @@
                     return NO;
                 }
 #else
-                [self showError:@"Rar support has been disabled due to singing issues."];
+                [self showError:@"Rar support has been disabled due to code singing issues."];
                 [fm removeItemAtPath:[self.rootDocumentsPath stringByAppendingPathComponent:@"Inbox"] error:NULL];
                 return NO;
 #endif
@@ -270,6 +271,11 @@
 - (NSString *)rootDocumentsPath
 {
     return [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) objectAtIndex:0];
+}
+
+- (NSString *)libraryPath
+{
+    return [NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES) objectAtIndex:0];
 }
 
 - (NSString *)appKey

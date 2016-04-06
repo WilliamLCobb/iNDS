@@ -213,6 +213,7 @@
 		CAB2C4431CB2E02700ED22BB /* UnrarKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CAB2C42C1CB21D8E00ED22BB /* UnrarKit.framework */; };
 		CAB2C4441CB2E07600ED22BB /* UnrarKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CAB2C42C1CB21D8E00ED22BB /* UnrarKit.framework */; };
 		CAB2C4451CB2E07600ED22BB /* UnrarKit.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = CAB2C42C1CB21D8E00ED22BB /* UnrarKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		CAB2C45B1CB4C5B300ED22BB /* mic.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CAB2C4591CB4C5B300ED22BB /* mic.cpp */; };
 		CABE38361C27E4C200BE8857 /* iNDSSettingsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CABE38351C27E4C200BE8857 /* iNDSSettingsTableViewController.m */; };
 		CABE38391C2B2BA800BE8857 /* iNDSEmulationProfileTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CABE38381C2B2BA800BE8857 /* iNDSEmulationProfileTableViewController.m */; };
 		CABE383F1C2FB4E300BE8857 /* iNDSProfileEditorTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CABE383E1C2FB4E300BE8857 /* iNDSProfileEditorTableViewController.m */; };
@@ -643,6 +644,8 @@
 		CAB2C43B1CB2D88500ED22BB /* iNDSRomDownloadManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = iNDSRomDownloadManager.m; sourceTree = "<group>"; };
 		CAB2C43D1CB2D89700ED22BB /* UIImage+Utilities.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIImage+Utilities.m"; sourceTree = "<group>"; };
 		CAB2C4411CB2D8BC00ED22BB /* iNDSBugReportRomTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = iNDSBugReportRomTableViewController.m; sourceTree = "<group>"; };
+		CAB2C4591CB4C5B300ED22BB /* mic.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = mic.cpp; path = core/mic.cpp; sourceTree = "<group>"; };
+		CAB2C45A1CB4C5B300ED22BB /* mic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = mic.h; path = core/mic.h; sourceTree = "<group>"; };
 		CABE38341C27E4C200BE8857 /* iNDSSettingsTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iNDSSettingsTableViewController.h; sourceTree = "<group>"; };
 		CABE38351C27E4C200BE8857 /* iNDSSettingsTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = iNDSSettingsTableViewController.m; sourceTree = "<group>"; };
 		CABE38371C2B2BA800BE8857 /* iNDSEmulationProfileTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iNDSEmulationProfileTableViewController.h; sourceTree = "<group>"; };
@@ -755,6 +758,8 @@
 			children = (
 				8BEA098117872CF40060B347 /* emu.cpp */,
 				8BEA098217872CF40060B347 /* emu.h */,
+				CAB2C45A1CB4C5B300ED22BB /* mic.h */,
+				CAB2C4591CB4C5B300ED22BB /* mic.cpp */,
 				8BEA098517872CF40060B347 /* nullJit.h */,
 				8BEA098617872CF40060B347 /* sndcoreaudio.h */,
 				8BEA098717872CF40060B347 /* sndcoreaudio.mm */,
@@ -1746,6 +1751,7 @@
 				8BEA096A17872C190060B347 /* iNDSButtonControl.m in Sources */,
 				BFCFE1DB17651076000A70CF /* md5.cpp in Sources */,
 				8BEA096B17872C190060B347 /* iNDSDirectionalControl.m in Sources */,
+				CAB2C45B1CB4C5B300ED22BB /* mic.cpp in Sources */,
 				BFCFE1DC17651076000A70CF /* MemBuffer.cpp in Sources */,
 				BFCFE1DD17651076000A70CF /* task.cpp in Sources */,
 				BFCFE1DE17651076000A70CF /* vfat.cpp in Sources */,
