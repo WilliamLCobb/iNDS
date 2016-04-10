@@ -7,13 +7,12 @@
 //
 
 #import "AppDelegate.h"
-#import <Fabric/Fabric.h>
-#import <Crashlytics/Crashlytics.h>
 #import <DropboxSDK/DropboxSDK.h>
 #import "CHBgDropboxSync.h"
 #import "SSZipArchive.h"
 #import "LZMAExtractor.h"
 #import "ZAActivityBar.h"
+
 
 
 #include <libkern/OSAtomic.h>
@@ -27,6 +26,7 @@
 #ifdef UseRarKit
 #import <UnrarKit/UnrarKit.h>
 #endif
+
 
 @interface AppDelegate () {
     BOOL    backgroundProcessesStarted;
@@ -52,8 +52,7 @@
     if (![[NSFileManager defaultManager] fileExistsAtPath:self.batteryDir]) {
         [[NSFileManager defaultManager] createDirectoryAtPath:self.batteryDir withIntermediateDirectories:YES attributes:nil error:nil];
     }
-    [Fabric with:@[[Crashlytics class]]];
-    [[Crashlytics sharedInstance] setObjectValue:@"Starting App" forKey:@"GameTitle"];
+    
     
     return YES;
 }
@@ -176,7 +175,6 @@
                 [fm removeItemAtPath:[self.rootDocumentsPath stringByAppendingPathComponent:@"Inbox"] error:NULL];
                 return NO;
 #endif
-                
             }
             NSLog(@"Searching");
             NSMutableArray * foundItems = [NSMutableArray array];

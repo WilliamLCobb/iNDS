@@ -195,6 +195,8 @@ const float textureVert[] =
         });
     };
     
+    
+    
     [self defaultsChanged:nil];
     
     _speed = 1;
@@ -297,17 +299,19 @@ const float textureVert[] =
     }
     self.directionalControl.style = [defaults integerForKey:@"controlPadStyle"];
     self.fpsLabel.hidden = ![defaults integerForKey:@"showFPS"];
-    if ([defaults integerForKey:@"volumeBumper"] && !settingsShown) {
-        [volumeStealer startStealingVolumeButtonEvents];
-    } else {
-        [volumeStealer stopStealingVolumeButtonEvents];
-    }
     
-    if ([defaults boolForKey:@"ignoreMute"]) {
-        [[AVAudioSession sharedInstance] setCategory: AVAudioSessionCategoryPlayback error:nil];
-    } else {
-        [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient error:nil];
-    }
+    // For some reason both of these disable the mic
+//    if ([defaults integerForKey:@"volumeBumper"] && !settingsShown) {
+//        [volumeStealer startStealingVolumeButtonEvents];
+//    } else {
+//        [volumeStealer stopStealingVolumeButtonEvents];
+//    }
+    
+//    if ([defaults boolForKey:@"ignoreMute"]) {
+//        [[AVAudioSession sharedInstance] setCategory: AVAudioSessionCategoryPlayback error:nil];
+//    } else {
+//        [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient error:nil];
+//    }
     
     [self.view setNeedsLayout];
 }
@@ -531,16 +535,11 @@ const float textureVert[] =
 
 - (void)pauseEmulation
 {
-    //dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-        NSLog(@"Pausing");
-        if (!execute) return;
-        [self saveStateWithName:@"Pause"];
-        EMU_pause(true);
-        [emuLoopLock lock]; // make sure emulator loop has ended
-        [emuLoopLock unlock];
-    //});
-    
-    
+    NSLog(@"Pausing");
+    if (!execute) return;
+    EMU_pause(true);
+    [emuLoopLock lock]; // make sure emulator loop has ended
+    [emuLoopLock unlock];
 }
 
 - (void)resumeEmulation
@@ -599,6 +598,7 @@ const float textureVert[] =
 
 - (void)saveStateWithName:(NSString*)saveStateName
 {
+    NSLog(@"Saving: %@", saveStateName);
     NSString *savePath = [self.game pathForSaveStateWithName:saveStateName];
     if ([[NSFileManager defaultManager] fileExistsAtPath:savePath]) {
         [[NSFileManager defaultManager] removeItemAtPath:savePath error:nil];
