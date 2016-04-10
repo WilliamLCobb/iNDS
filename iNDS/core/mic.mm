@@ -55,19 +55,25 @@ void sampleRate() {
 u8 Mic_ReadSample(){
     if (!microphone)
         return 128;
-    
+#ifdef DEBUG
     sampleRate();
-    
+#endif
     int32_t availableBytes;
     u8 *stream = (u8 *)TPCircularBufferTail(buf, &availableBytes);
     int32_t index = availableBytes > 4096 ? 3082 : 0; // Skip when the buffer starts getting too big
     if (availableBytes > 0) {
-        u8 sample = ((stream[index] - 128) / 4 ) + 128; // The ds mic is much less sensitive
+        // The ds mic is much less sensitive so the noise needs to be dampened
+        s8 sample = (stream[index] - 128);
+        s8 neg = sample < 0 ? -1 : 1;
+        sample = ((sample * sample) / 7) * neg;
+        //
         TPCircularBufferConsume(buf, index + 1);
-        //printf("Sample: %d\n", sample);
-        return sample;
+        printf("Sample: %d\n", sample + 128);
+        return sample + 128;
     } else {
-        //printf("Oh no! no bytes to be read: %d (%p)\n", availableBytes, buf);
+#ifdef DEBUG
+        printf("No bytes to be read: %d (%p)\n", availableBytes, buf);
+#endif
         [microphone start];
         buf = microphone.buffer;
         return 128;
