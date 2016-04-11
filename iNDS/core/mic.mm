@@ -72,7 +72,7 @@ u8 Mic_ReadSample(){
         return sample + 128;
     } else {
 #ifdef DEBUG
-        printf("No bytes to be read: %d (%p)\n", availableBytes, buf);
+        printf("No bytes to be read for microphone: %d (%p)\n", availableBytes, buf);
 #endif
         [microphone start];
         buf = microphone.buffer;
