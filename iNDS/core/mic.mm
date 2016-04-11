@@ -68,7 +68,7 @@ u8 Mic_ReadSample(){
         sample = ((sample * sample) / 7) * neg;
         //
         TPCircularBufferConsume(buf, index + 1);
-        printf("Sample: %d\n", sample + 128);
+        //printf("Sample: %d\n", sample + 128);
         return sample + 128;
     } else {
 #ifdef DEBUG
