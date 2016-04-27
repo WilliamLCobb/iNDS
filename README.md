@@ -38,6 +38,7 @@ To-do
 ------------------------
 ###### Planned improvments
 * Internal Resolution changes
+* Synchronized Audio
 * GNU Lightning JIT (JAILBROKEN DEVICES ONLY)
 * Sharing roms between devices
 * Sharable game hacks
