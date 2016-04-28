@@ -10,6 +10,8 @@ Currently, emulation is powered by the DeSmuME threaded ARM interpreter and runs
 
 Due to the need to mmap the entire ROM into memory, older devices with only 256MB of RAM are not supported. These devices include the iPod touch 4, iPad 1, iPhone 3GS, and anything below those devices.
 
+iNDS does not support iOS 7, which means the iPhone 4 is not supported.
+
 [iNDS](http://www.williamlcobb.com/iNDS.html)
 
 [DeSmuME](http://desmume.org/) 
@@ -26,11 +28,12 @@ Reporting Bugs
 * iOS version
 * Jailbreak status
 * Download location
-* Current iNDS Version
+* Your iNDS Version
 
 ##### Please do not open issues about the following topics:
 * Slow performance
 * Crashing on older devices with 256MB of RAM (Anything prior to iPhone 4 devices.)
+* Not working on iPhone 4 (iPhone 4S or better required for iOS 8.)
 
 ##### Your issue ticket will be closed if you fail to follow the above instructions.
 
@@ -38,9 +41,11 @@ To-do
 ------------------------
 ###### Planned improvments
 * Internal Resolution changes
-* Synchronized Audio
+* Synchronize Audio
 * GNU Lightning JIT (JAILBROKEN DEVICES ONLY)
 * Sharing roms between devices
 * Sharable game hacks
 * Add more localizations
+* DeSmuME 0.9.11 upgrade (minimum priority)
+* Power Optimizations
 * Much more
