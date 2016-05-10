@@ -18,6 +18,7 @@ TPCircularBuffer *buf;
 bool micEnabled;
 volatile float micSampleRate = 0.0;
 
+#define SampleRateModifier 1
 
 void Mic_DeInit(){
     printf("Mic_DeInit\n");
