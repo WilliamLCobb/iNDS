@@ -15,7 +15,7 @@
 #import "SCLAlertView.h"
 #import "MHWDirectoryWatcher.h"
 #import "WCEasySettingsViewController.h"
-
+#import "SharefoodMuteSwitchDetector.h"
 
 @interface iNDSROMTableViewController () {
     NSMutableArray * activeDownloads;
@@ -43,8 +43,8 @@
         });
     }
 #endif
+     [SharkfoodMuteSwitchDetector shared]; //Start detecting
 }
-
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
