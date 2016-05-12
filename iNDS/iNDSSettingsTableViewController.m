@@ -148,5 +148,12 @@
     [emulationController toggleSettings:self];
 }
 
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
+{
+//    if ([segue.identifier isEqualToString:@"EmulatorSettings"]) {
+//        iNDSEmulatorSettingsViewController * vc = segue.destinationViewController;
+//        vc.navigationItem.leftBarButtonItems = nil;
+//    }
+}
 
 @end

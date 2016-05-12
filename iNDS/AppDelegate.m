@@ -25,8 +25,6 @@
 
 #import "iNDSSpeedTest.h"
 #import "iNDSDropboxTableViewController.h"
-#import "WCBuildStoreClient.h"
-#import "iNDSBuildStoreTableViewController.h"
 
 #ifdef UseRarKit
 #import <UnrarKit/UnrarKit.h>
@@ -128,7 +126,6 @@
                 [[NSUserDefaults standardUserDefaults] setBool:true forKey:@"enableDropbox"];
                 [CHBgDropboxSync clearLastSyncData];
                 [CHBgDropboxSync start];
-                [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"enableDropbox"];
             }
             return YES;
         }
@@ -304,18 +301,25 @@
 }
 
 - (void)startGame:(iNDSGame *)game withSavedState:(NSInteger)savedState
-{;
+{
     if (!self.currentEmulatorViewController) {
         iNDSEmulatorViewController *emulatorViewController = (iNDSEmulatorViewController *)[[UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil] instantiateViewControllerWithIdentifier:@"emulatorView"];
-        emulatorViewController.game = game;
         emulatorViewController.saveState = [game pathForSaveStateAtIndex:savedState];
-        [AppDelegate sharedInstance].currentEmulatorViewController = emulatorViewController;
+        self.currentEmulatorViewController = emulatorViewController;
         iNDSInitialViewController *rootViewController = (iNDSInitialViewController*)[self topMostController];
         //[rootViewController doSlideIn:nil];
-        [rootViewController presentViewController:emulatorViewController animated:YES completion:nil];
+        [rootViewController presentViewController:emulatorViewController animated:YES completion:^{
+            // Make sure the view is loaded
+            emulatorViewController.game = game;
+        }];
+        
     } else {
         self.currentEmulatorViewController.saveState = [game pathForSaveStateAtIndex:savedState];
-        [self.currentEmulatorViewController changeGame:game];
+        self.currentEmulatorViewController.game = game;
+        if (!self.currentEmulatorViewController.isViewLoaded || !self.currentEmulatorViewController.view.window) {
+            iNDSInitialViewController *rootViewController = (iNDSInitialViewController*)[self topMostController];
+            [rootViewController presentViewController:self.currentEmulatorViewController animated:YES completion:nil];
+        }
     }
 }
 
@@ -431,12 +435,12 @@
                                                                                   @"Super Eagle",
                                                                                   @"2xSaI",
                                                                                   @"Super 2xSaI",
-                                                                                  @"BRZ 2x (Recommended)",
+                                                                                  @"xBRZ 2x (Recommended)",
                                                                                   @"Low Quality 2x",
-                                                                                  @"BRZ 3x",
+                                                                                  @"xBRZ 3x",
                                                                                   @"High Quality 2x",
                                                                                   @"High Quality 4x",
-                                                                                  @"BRZ 4x"]
+                                                                                  @"xBRZ 4x"]
                                                                    optionSubtitles:nil
                                                                         subtitle:@"Video filters make the picture sharper but can cause the emulator to run slower. Filters are ordered by lowest quality at the top to best at the bottom. If you're not sure, you can experiment or pick the highest quality that still makes games run at 60fps."];
         graphicsSection.items = @[filterOptions];
@@ -456,13 +460,11 @@
         // Audio
         WCEasySettingsSection *audioSection = [[WCEasySettingsSection alloc] initWithTitle:@"Audio" subTitle:@""];
         audioSection.items = @[[[WCEasySettingsSwitch alloc] initWithIdentifier:@"disableSound"
-                                                                          title:@"Disable Sound"],
-                               [[WCEasySettingsSwitch alloc] initWithIdentifier:@"ignoreMute"
-                                                                          title:@"Ignore Mute Button"],
-                               [[WCEasySettingsSwitch alloc] initWithIdentifier:@"synchSound"
-                                                                          title:@"Synchronous Audio"],
-                               [[WCEasySettingsSwitch alloc] initWithIdentifier:@"enableMic"
-                                                                          title:@"Enable Mic"]];
+                                                                             title:@"Disable Sound"],
+                                  [[WCEasySettingsSwitch alloc] initWithIdentifier:@"synchSound"
+                                                                             title:@"Synchronous Audio"],
+                                  [[WCEasySettingsSwitch alloc] initWithIdentifier:@"enableMic"
+                                                                             title:@"Enable Mic"]];
         
         
         //Dropbox
@@ -474,20 +476,10 @@
         
         dropboxSection.items = @[dropBox];
         
-        // Buildstore
-        
-        WCEasySettingsSection *buildStoreSection = [[WCEasySettingsSection alloc] initWithTitle:@"Build Store" subTitle:@"Automatically update app through the Build Store"];
-        
-        WCEasySettingsCustom *buildStore = [[WCEasySettingsCustom alloc] initWithTitle:@"Build Store"
-                                                                              subtitle:@""
-                                                                        viewController:[[iNDSBuildStoreTableViewController alloc] initWithStyle:UITableViewStyleGrouped]];
-        buildStoreSection.items = @[buildStore];
-        
-        
         // Core
         WCEasySettingsSection *coreSection = [[WCEasySettingsSection alloc] initWithTitle:@"Core" subTitle:@"JIT can be used to speedup emulation but only a few devices are capable of running it right now."];
         WCEasySettingsOption *engineOption;
-        if (sizeof(void*) == 4) { //32bit
+        if (sizeof(void*) == 4) {
             engineOption = [[WCEasySettingsOption alloc] initWithIdentifier:@"cpuMode"
                                                                       title:@"Emulator Engine"
                                                                     options:@[@"Interpreter",
@@ -502,16 +494,16 @@
                                                             optionSubtitles:nil
                                                                    subtitle:@"JIT is not yet available for your device."];
         }
-        
+		
         coreSection.items = @[engineOption,
-                              [[WCEasySettingsSegment alloc] initWithIdentifier:@"frameSkip"
-                                                                          title:@"Frame Skip"
-                                                                          items:@[@"None",
-                                                                                  @"1",
-                                                                                  @"2",
-                                                                                  @"3",
-                                                                                  @"4"]]
-                              ];
+		                      [[WCEasySettingsSegment alloc] initWithIdentifier:@"frameSkip"
+							                                              title:@"FrameSkip"
+																		  items:@[@"None",
+																		        @"1",
+																				@"2",
+																				@"3",
+																				@"4"]]
+																				];
         
         
         // Auto Save
@@ -559,7 +551,7 @@
         
         
         
-        _settingsViewController.sections = @[controlsSection, dropboxSection, /*buildStoreSection,*/ graphicsSection, coreSection, emulatorSection, audioSection, interfaceSection, creditsSection];
+        _settingsViewController.sections = @[controlsSection, dropboxSection, graphicsSection, coreSection, emulatorSection, audioSection, interfaceSection, creditsSection];
     }
     
     return _settingsViewController;
