@@ -1,6 +1,8 @@
-iNDS
+iNDS 2.0.0
 =======
 ###### Supports iOS 8.1 and up.
+
+WARNING! This version of iNDS is in development, and is not for everyday users.
 
 iNDS is a derivation of the previous Nintendo DS apps for iOS, nds4ios and Nitrogen. 
 
@@ -26,7 +28,7 @@ Reporting Bugs
 * iOS version
 * Jailbreak status
 * Download location
-* Current iNDS Version
+* Your iNDS Version
 
 ##### Please do not open issues about the following topics:
 * Slow performance
@@ -37,8 +39,8 @@ Reporting Bugs
 To-do
 ------------------------
 ###### Planned improvments
-* Internal Resolution changes
 * GNU Lightning JIT (JAILBROKEN DEVICES ONLY)
+* Lots of upgrades
 * Sharing roms between devices
 * Sharable game hacks
 * Add more localizations
