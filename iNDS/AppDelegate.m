@@ -126,6 +126,7 @@
                 [[NSUserDefaults standardUserDefaults] setBool:true forKey:@"enableDropbox"];
                 [CHBgDropboxSync clearLastSyncData];
                 [CHBgDropboxSync start];
+                [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"enableDropbox"];
             }
             return YES;
         }
@@ -461,6 +462,8 @@
         WCEasySettingsSection *audioSection = [[WCEasySettingsSection alloc] initWithTitle:@"Audio" subTitle:@""];
         audioSection.items = @[[[WCEasySettingsSwitch alloc] initWithIdentifier:@"disableSound"
                                                                              title:@"Disable Sound"],
+                                  [[WCEasySettingsSwitch alloc] initWithIdentifier:@"ignoreMute"
+                                                                             title:@"Ignore Mute Button"],
                                   [[WCEasySettingsSwitch alloc] initWithIdentifier:@"synchSound"
                                                                              title:@"Synchronous Audio"],
                                   [[WCEasySettingsSwitch alloc] initWithIdentifier:@"enableMic"
@@ -535,11 +538,11 @@
                                  [[WCEasySettingsUrl alloc] initWithTitle:@"Twitter"
                                                                  subtitle:@"@iNDSapp"
                                                                       url:@"https://twitter.com/iNDSapp"],
-                                 [[WCEasySettingsUrl alloc] initWithTitle:@"NDS4iOS Team"
+                                 [[WCEasySettingsUrl alloc] initWithTitle:@"iNDS Team"
                                                                  subtitle:@"Ported DeSmuME to iOS"
                                                                       url:nil],
-                                 [[WCEasySettingsUrl alloc] initWithTitle:@"DeSmuME"
-                                                                 subtitle:@"Emulatiion Core"
+                                 [[WCEasySettingsUrl alloc] initWithTitle:@"DeSmuME Version"
+                                                                 subtitle:@"0.9.10 Custom"
                                                                       url:@"http://www.desmume.org/"],
                                  [[WCEasySettingsUrl alloc] initWithTitle:@"Wiki Creator"
                                                                  subtitle:@"Pmp174"

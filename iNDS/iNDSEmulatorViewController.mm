@@ -605,12 +605,15 @@ enum VideoFilter : NSUInteger {
         coreFps = videoFps = 30;
         while (execute) {
             loopStart = CACurrentMediaTime();
-            framesToRender += self.speed;
-            
-            for (;framesToRender >= 1; framesToRender--) {
+            framesToRender += self.speed + 0.02;
+            NSInteger framesRendered = 0;
+            for (;framesToRender >= 1; framesToRender--, framesRendered++) {
+               if (framesToRender >= 2) {
+                  EMU_frameSkip(true);
+                    }
                 coreStart = CACurrentMediaTime();
                 EMU_runCore();
-                coreFps = coreFps * 0.95 + (1 / (CACurrentMediaTime() - coreStart)) * 0.05;
+                coreFps = coreFps * 0.99 + (1 / (CACurrentMediaTime() - coreStart)) * 0.01;
             }
             
             if (CACurrentMediaTime() - lastAutosave > 180) {
@@ -624,8 +627,10 @@ enum VideoFilter : NSUInteger {
                 lastAutosave = CACurrentMediaTime();
             }
             
-            NSInteger filter = [[NSUserDefaults standardUserDefaults] integerForKey:@"videoFilter"];
-            if (filter == 0) {
+            filter = [[NSUserDefaults standardUserDefaults] integerForKey:@"videoFilter"];
+            if (EMU_frameSkip(false)) {
+             [self calculateFPS:1];
+            if (filter == -1) {
                 EMU_copyMasterBuffer();
                 [self updateDisplay];
             } else {
