@@ -24,6 +24,8 @@
 		4651B9C81C323B3300857FB6 /* iCadeReaderView.m in Sources */ = {isa = PBXBuildFile; fileRef = 4651B9C61C323B3300857FB6 /* iCadeReaderView.m */; };
 		46C587631C502F9F00CE47BD /* MainStoryboard.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 46C587651C502F9F00CE47BD /* MainStoryboard.storyboard */; };
 		4C3F2AED178E017600AE10B8 /* Twitter.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C3F2AEC178E017600AE10B8 /* Twitter.framework */; };
+		59601A681CE4167700321EC1 /* SharkfoodMuteSwitchDetector.m in Sources */ = {isa = PBXBuildFile; fileRef = 59601A671CE4167700321EC1 /* SharkfoodMuteSwitchDetector.m */; };
+		59601A6D1CE4176D00321EC1 /* mute.caf in Resources */ = {isa = PBXBuildFile; fileRef = 59601A6C1CE4176D00321EC1 /* mute.caf */; };
 		8B28306B178DDC7F00E92785 /* iNDSDonationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 8B28306A178DDC7F00E92785 /* iNDSDonationViewController.m */; };
 		8B4895C5178CE15D00BA61C3 /* iNDSROMTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 8B4895C4178CE15D00BA61C3 /* iNDSROMTableViewController.m */; };
 		8BEA096A17872C190060B347 /* iNDSButtonControl.m in Sources */ = {isa = PBXBuildFile; fileRef = 8BEA096717872C190060B347 /* iNDSButtonControl.m */; };
@@ -123,10 +125,7 @@
 		BFCFE222176634AF000A70CF /* libfat.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BFCFE215176634AF000A70CF /* libfat.cpp */; };
 		BFCFE223176634AF000A70CF /* lock.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BFCFE216176634AF000A70CF /* lock.cpp */; };
 		BFCFE224176634AF000A70CF /* partition.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BFCFE218176634AF000A70CF /* partition.cpp */; };
-		BFCFE22B176634C6000A70CF /* tinystr.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BFCFE225176634C6000A70CF /* tinystr.cpp */; };
 		BFCFE22C176634C6000A70CF /* tinyxml.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BFCFE227176634C6000A70CF /* tinyxml.cpp */; };
-		BFCFE22D176634C6000A70CF /* tinyxmlerror.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BFCFE229176634C6000A70CF /* tinyxmlerror.cpp */; };
-		BFCFE22E176634C6000A70CF /* tinyxmlparser.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BFCFE22A176634C6000A70CF /* tinyxmlparser.cpp */; };
 		BFCFE23C176634EE000A70CF /* slot1_none.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BFCFE230176634EE000A70CF /* slot1_none.cpp */; };
 		BFCFE23D176634EE000A70CF /* slot1_r4.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BFCFE231176634EE000A70CF /* slot1_r4.cpp */; };
 		BFCFE23E176634EE000A70CF /* slot1_retail_nand.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BFCFE232176634EE000A70CF /* slot1_retail_nand.cpp */; };
@@ -166,22 +165,20 @@
 		CA031D2E1BEBE1EB00EDE98D /* Ppmd8Dec.c in Sources */ = {isa = PBXBuildFile; fileRef = CA031D1C1BEBE1EB00EDE98D /* Ppmd8Dec.c */; };
 		CA031D331BEBE36200EDE98D /* 7zAlloc.c in Sources */ = {isa = PBXBuildFile; fileRef = CA031D301BEBE36200EDE98D /* 7zAlloc.c */; };
 		CA031D341BEBE36200EDE98D /* 7zMain.c in Sources */ = {isa = PBXBuildFile; fileRef = CA031D321BEBE36200EDE98D /* 7zMain.c */; };
+		CA168F3F1CD7D7E7001A5435 /* iNDSEmulatorButton.m in Sources */ = {isa = PBXBuildFile; fileRef = CA168F3E1CD7D7E7001A5435 /* iNDSEmulatorButton.m */; };
+		CA168F421CD7D9D8001A5435 /* iNDSEmulatorOverlayView.m in Sources */ = {isa = PBXBuildFile; fileRef = CA168F411CD7D9D8001A5435 /* iNDSEmulatorOverlayView.m */; };
 		CA3224501CC9BEBC00C5BEA7 /* WCEasySettingsUrl.m in Sources */ = {isa = PBXBuildFile; fileRef = CA32244F1CC9BEBC00C5BEA7 /* WCEasySettingsUrl.m */; };
 		CA3224541CC9DEF300C5BEA7 /* iNDSSpeedTest.mm in Sources */ = {isa = PBXBuildFile; fileRef = CA3224531CC9DEF300C5BEA7 /* iNDSSpeedTest.mm */; };
 		CA3224571CC9EF9700C5BEA7 /* xbrz.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CA3224551CC9EF9700C5BEA7 /* xbrz.cpp */; };
 		CA32245A1CCA86FC00C5BEA7 /* WCEasySettingsCustom.m in Sources */ = {isa = PBXBuildFile; fileRef = CA3224591CCA86FC00C5BEA7 /* WCEasySettingsCustom.m */; };
 		CA32245D1CCAA0D100C5BEA7 /* iNDSDropboxTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CA32245C1CCAA0D100C5BEA7 /* iNDSDropboxTableViewController.m */; };
 		CA3224E31CD41D7C00C5BEA7 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D32C39D4178E73B500E6809E /* Security.framework */; };
+		CA3224E41CD5BB2A00C5BEA7 /* UnrarKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CAB2C42C1CB21D8E00ED22BB /* UnrarKit.framework */; };
+		CA3224E51CD5BB2E00C5BEA7 /* UnrarKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CAB2C42C1CB21D8E00ED22BB /* UnrarKit.framework */; };
+		CA3224E61CD5BB2E00C5BEA7 /* UnrarKit.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = CAB2C42C1CB21D8E00ED22BB /* UnrarKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		CA4258111CADADF200BFD05E /* UIDevice-Hardware.m in Sources */ = {isa = PBXBuildFile; fileRef = CA4258101CADADF200BFD05E /* UIDevice-Hardware.m */; };
 		CA4258141CADBD4900BFD05E /* MBProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = CA4258131CADBD4900BFD05E /* MBProgressHUD.m */; };
 		CA570B651C3B8AA300918E3A /* MHWDirectoryWatcher.m in Sources */ = {isa = PBXBuildFile; fileRef = CA570B641C3B8AA300918E3A /* MHWDirectoryWatcher.m */; };
-		CA5F11D81CE0EE7500AA1419 /* SharkfoodMuteSwitchDetector.m in Sources */ = {isa = PBXBuildFile; fileRef = CA48465D1CDF9BF2005030EF /* SharkfoodMuteSwitchDetector.m */; };
-		CA5F11D91CE15F4F00AA1419 /* mute.caf in Resources */ = {isa = PBXBuildFile; fileRef = CA48465F1CDFA47D005030EF /* mute.caf */; };
-		CA5F11F01CE28AD400AA1419 /* UnrarKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CAB2C42C1CB21D8E00ED22BB /* UnrarKit.framework */; };
-		CA5F11F11CE28AE500AA1419 /* UnrarKit.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = CAB2C42C1CB21D8E00ED22BB /* UnrarKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		CA68821D1CDC118500B0ED05 /* iNDSBuildStoreTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CA68821C1CDC118500B0ED05 /* iNDSBuildStoreTableViewController.m */; };
-		CA6882241CDC19A800B0ED05 /* WCBuildStoreAuthenticateViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CA6882231CDC19A800B0ED05 /* WCBuildStoreAuthenticateViewController.m */; };
-		CA6882271CDC19B400B0ED05 /* WCBuildStoreClient.m in Sources */ = {isa = PBXBuildFile; fileRef = CA6882261CDC19B400B0ED05 /* WCBuildStoreClient.m */; };
 		CA6E60951CB056A0000B269D /* AFHTTPSessionManager.m in Sources */ = {isa = PBXBuildFile; fileRef = CA6E60891CB056A0000B269D /* AFHTTPSessionManager.m */; };
 		CA6E60961CB056A0000B269D /* AFNetworkReachabilityManager.m in Sources */ = {isa = PBXBuildFile; fileRef = CA6E608C1CB056A0000B269D /* AFNetworkReachabilityManager.m */; };
 		CA6E60971CB056A0000B269D /* AFSecurityPolicy.m in Sources */ = {isa = PBXBuildFile; fileRef = CA6E608E1CB056A0000B269D /* AFSecurityPolicy.m */; };
@@ -283,7 +280,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				CA5F11F11CE28AE500AA1419 /* UnrarKit.framework in Embed Frameworks */,
+				CA3224E61CD5BB2E00C5BEA7 /* UnrarKit.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -312,6 +309,15 @@
 		4651B9C61C323B3300857FB6 /* iCadeReaderView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = iCadeReaderView.m; sourceTree = "<group>"; };
 		4651B9C71C323B3300857FB6 /* iCadeState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iCadeState.h; sourceTree = "<group>"; };
 		4C3F2AEC178E017600AE10B8 /* Twitter.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Twitter.framework; path = System/Library/Frameworks/Twitter.framework; sourceTree = SDKROOT; };
+		59601A651CE2E8ED00321EC1 /* 7zTypes.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = 7zTypes.h; sourceTree = "<group>"; };
+		59601A661CE4167700321EC1 /* SharkfoodMuteSwitchDetector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SharkfoodMuteSwitchDetector.h; sourceTree = "<group>"; };
+		59601A671CE4167700321EC1 /* SharkfoodMuteSwitchDetector.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SharkfoodMuteSwitchDetector.m; sourceTree = "<group>"; };
+		59601A6B1CE416CA00321EC1 /* Precomp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Precomp.h; path = "../../7z1514-src/C/Precomp.h"; sourceTree = "<group>"; };
+		59601A6C1CE4176D00321EC1 /* mute.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = mute.caf; sourceTree = "<group>"; };
+		59601A6E1CE41E2100321EC1 /* 7zCrc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = 7zCrc.h; path = "../../7z1514-src/C/7zCrc.h"; sourceTree = "<group>"; };
+		59601A6F1CE41E5C00321EC1 /* Bcj2.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Bcj2.h; path = "../../7z1514-src/C/Bcj2.h"; sourceTree = "<group>"; };
+		59601A701CE41EA500321EC1 /* Bra.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Bra.h; path = "../../7z1514-src/C/Bra.h"; sourceTree = "<group>"; };
+		59601A711CE4318600321EC1 /* 7z.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = 7z.h; path = "../../iNDS-master/iNDS/7z.h"; sourceTree = "<group>"; };
 		8B28306A178DDC7F00E92785 /* iNDSDonationViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = iNDSDonationViewController.m; path = iNDS/donation/iNDSDonationViewController.m; sourceTree = SOURCE_ROOT; };
 		8B4895C4178CE15D00BA61C3 /* iNDSROMTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = iNDSROMTableViewController.m; path = iNDS/roms/iNDSROMTableViewController.m; sourceTree = SOURCE_ROOT; };
 		8BEA096017872BF90060B347 /* iNDSROMTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = iNDSROMTableViewController.h; path = iNDS/roms/iNDSROMTableViewController.h; sourceTree = SOURCE_ROOT; };
@@ -527,12 +533,8 @@
 		BFCFE217176634AF000A70CF /* lock.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = lock.h; path = desmume/src/utils/libfat/lock.h; sourceTree = SOURCE_ROOT; };
 		BFCFE218176634AF000A70CF /* partition.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = partition.cpp; path = desmume/src/utils/libfat/partition.cpp; sourceTree = SOURCE_ROOT; };
 		BFCFE219176634AF000A70CF /* partition.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = partition.h; path = desmume/src/utils/libfat/partition.h; sourceTree = SOURCE_ROOT; };
-		BFCFE225176634C6000A70CF /* tinystr.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = tinystr.cpp; path = desmume/src/utils/tinyxml/tinystr.cpp; sourceTree = SOURCE_ROOT; };
-		BFCFE226176634C6000A70CF /* tinystr.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = tinystr.h; path = desmume/src/utils/tinyxml/tinystr.h; sourceTree = SOURCE_ROOT; };
 		BFCFE227176634C6000A70CF /* tinyxml.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = tinyxml.cpp; path = desmume/src/utils/tinyxml/tinyxml.cpp; sourceTree = SOURCE_ROOT; };
 		BFCFE228176634C6000A70CF /* tinyxml.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = tinyxml.h; path = desmume/src/utils/tinyxml/tinyxml.h; sourceTree = SOURCE_ROOT; };
-		BFCFE229176634C6000A70CF /* tinyxmlerror.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = tinyxmlerror.cpp; path = desmume/src/utils/tinyxml/tinyxmlerror.cpp; sourceTree = SOURCE_ROOT; };
-		BFCFE22A176634C6000A70CF /* tinyxmlparser.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = tinyxmlparser.cpp; path = desmume/src/utils/tinyxml/tinyxmlparser.cpp; sourceTree = SOURCE_ROOT; };
 		BFCFE230176634EE000A70CF /* slot1_none.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = slot1_none.cpp; path = desmume/src/addons/slot1_none.cpp; sourceTree = SOURCE_ROOT; };
 		BFCFE231176634EE000A70CF /* slot1_r4.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = slot1_r4.cpp; path = desmume/src/addons/slot1_r4.cpp; sourceTree = SOURCE_ROOT; };
 		BFCFE232176634EE000A70CF /* slot1_retail_nand.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = slot1_retail_nand.cpp; path = desmume/src/addons/slot1_retail_nand.cpp; sourceTree = SOURCE_ROOT; };
@@ -561,7 +563,6 @@
 		CA031CC51BEBDC4F00EDE98D /* zip.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = zip.h; sourceTree = "<group>"; };
 		CA031CC61BEBDC4F00EDE98D /* SSZipArchive.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SSZipArchive.h; sourceTree = "<group>"; };
 		CA031CC71BEBDC4F00EDE98D /* SSZipArchive.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SSZipArchive.m; sourceTree = "<group>"; };
-		CA031CFF1BEBE1EB00EDE98D /* 7z.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = 7z.h; sourceTree = "<group>"; };
 		CA031D001BEBE1EB00EDE98D /* 7zBuf.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = 7zBuf.c; sourceTree = "<group>"; };
 		CA031D011BEBE1EB00EDE98D /* 7zBuf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = 7zBuf.h; sourceTree = "<group>"; };
 		CA031D021BEBE1EB00EDE98D /* 7zBuf2.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = 7zBuf2.c; sourceTree = "<group>"; };
@@ -597,6 +598,10 @@
 		CA031D311BEBE36200EDE98D /* 7zAlloc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = 7zAlloc.h; sourceTree = "<group>"; };
 		CA031D321BEBE36200EDE98D /* 7zMain.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = 7zMain.c; sourceTree = "<group>"; };
 		CA0BA5401BF9712B00C93357 /* types.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = types.h; sourceTree = "<group>"; };
+		CA168F3D1CD7D7E7001A5435 /* iNDSEmulatorButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iNDSEmulatorButton.h; sourceTree = "<group>"; };
+		CA168F3E1CD7D7E7001A5435 /* iNDSEmulatorButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = iNDSEmulatorButton.m; sourceTree = "<group>"; };
+		CA168F401CD7D9D8001A5435 /* iNDSEmulatorOverlayView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iNDSEmulatorOverlayView.h; sourceTree = "<group>"; };
+		CA168F411CD7D9D8001A5435 /* iNDSEmulatorOverlayView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = iNDSEmulatorOverlayView.m; sourceTree = "<group>"; };
 		CA32244E1CC9BEBC00C5BEA7 /* WCEasySettingsUrl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = WCEasySettingsUrl.h; path = WCEasySettings/WCEasySettingsUrl.h; sourceTree = "<group>"; };
 		CA32244F1CC9BEBC00C5BEA7 /* WCEasySettingsUrl.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = WCEasySettingsUrl.m; path = WCEasySettings/WCEasySettingsUrl.m; sourceTree = "<group>"; };
 		CA3224511CC9CC5D00C5BEA7 /* video.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = video.h; path = ../../../iNDS/core/video.h; sourceTree = "<group>"; };
@@ -614,18 +619,9 @@
 		CA4258101CADADF200BFD05E /* UIDevice-Hardware.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIDevice-Hardware.m"; sourceTree = "<group>"; };
 		CA4258121CADBD4900BFD05E /* MBProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MBProgressHUD.h; sourceTree = "<group>"; };
 		CA4258131CADBD4900BFD05E /* MBProgressHUD.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MBProgressHUD.m; sourceTree = "<group>"; };
-		CA48465C1CDF9BF2005030EF /* SharkfoodMuteSwitchDetector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SharkfoodMuteSwitchDetector.h; sourceTree = "<group>"; };
-		CA48465D1CDF9BF2005030EF /* SharkfoodMuteSwitchDetector.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SharkfoodMuteSwitchDetector.m; sourceTree = "<group>"; };
-		CA48465F1CDFA47D005030EF /* mute.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = mute.caf; sourceTree = "<group>"; };
 		CA570B631C3B8AA300918E3A /* MHWDirectoryWatcher.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MHWDirectoryWatcher.h; sourceTree = "<group>"; };
 		CA570B641C3B8AA300918E3A /* MHWDirectoryWatcher.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MHWDirectoryWatcher.m; sourceTree = "<group>"; };
 		CA6614AF1BFF7D7800AAD7D4 /* libFlurry_7.0.0.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libFlurry_7.0.0.a; path = ../ShoutOut/ShoutOut/Flurry/libFlurry_7.0.0.a; sourceTree = "<group>"; };
-		CA68821B1CDC118500B0ED05 /* iNDSBuildStoreTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iNDSBuildStoreTableViewController.h; sourceTree = "<group>"; };
-		CA68821C1CDC118500B0ED05 /* iNDSBuildStoreTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = iNDSBuildStoreTableViewController.m; sourceTree = "<group>"; };
-		CA6882221CDC19A800B0ED05 /* WCBuildStoreAuthenticateViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = WCBuildStoreAuthenticateViewController.h; path = WCBuildStoreClient/WCBuildStoreAuthenticateViewController.h; sourceTree = "<group>"; };
-		CA6882231CDC19A800B0ED05 /* WCBuildStoreAuthenticateViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = WCBuildStoreAuthenticateViewController.m; path = WCBuildStoreClient/WCBuildStoreAuthenticateViewController.m; sourceTree = "<group>"; };
-		CA6882251CDC19B400B0ED05 /* WCBuildStoreClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = WCBuildStoreClient.h; path = WCBuildStoreClient/WCBuildStoreClient.h; sourceTree = "<group>"; };
-		CA6882261CDC19B400B0ED05 /* WCBuildStoreClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = WCBuildStoreClient.m; path = WCBuildStoreClient/WCBuildStoreClient.m; sourceTree = "<group>"; };
 		CA6E60881CB056A0000B269D /* AFHTTPSessionManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AFHTTPSessionManager.h; sourceTree = "<group>"; };
 		CA6E60891CB056A0000B269D /* AFHTTPSessionManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AFHTTPSessionManager.m; sourceTree = "<group>"; };
 		CA6E608A1CB056A0000B269D /* AFNetworking.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AFNetworking.h; sourceTree = "<group>"; };
@@ -668,6 +664,7 @@
 		CA908C041C2356F700B2A864 /* SCLTextView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SCLTextView.m; sourceTree = "<group>"; };
 		CA908C0C1C235A9B00B2A864 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		CA908C0E1C235AA000B2A864 /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
+		CA908C161C239D0000B2A864 /* Fabric.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Fabric.framework; sourceTree = "<group>"; };
 		CA908C1A1C23B27300B2A864 /* iNDSEmulationProfile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iNDSEmulationProfile.h; sourceTree = "<group>"; };
 		CA908C1B1C23B27300B2A864 /* iNDSEmulationProfile.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = iNDSEmulationProfile.m; sourceTree = "<group>"; };
 		CA908C1D1C23B2BE00B2A864 /* Twitter.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Twitter.png; path = Resources/Twitter.png; sourceTree = "<group>"; };
@@ -818,13 +815,14 @@
 				D32C39D3178E73A600E6809E /* CFNetwork.framework in Frameworks */,
 				4C3F2AED178E017600AE10B8 /* Twitter.framework in Frameworks */,
 				BFAE6F9B17674D93000911CF /* libz.dylib in Frameworks */,
+				CA3224E41CD5BB2A00C5BEA7 /* UnrarKit.framework in Frameworks */,
 				BFAE6F931767490A000911CF /* OpenGLES.framework in Frameworks */,
+				CA3224E51CD5BB2E00C5BEA7 /* UnrarKit.framework in Frameworks */,
 				BFAE6F9117674902000911CF /* GLKit.framework in Frameworks */,
 				BFCFE0F31764FBD3000A70CF /* UIKit.framework in Frameworks */,
 				BFCFE0F51764FBD3000A70CF /* Foundation.framework in Frameworks */,
 				BFCFE0F71764FBD3000A70CF /* CoreGraphics.framework in Frameworks */,
 				D3B8BB921794ACCE0061D1D8 /* DropboxSDK.framework in Frameworks */,
-				CA5F11F01CE28AD400AA1419 /* UnrarKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -978,13 +976,10 @@
 		BF9D51751786A60E00B5864B /* Settings */ = {
 			isa = PBXGroup;
 			children = (
-				CA6882211CDC194000B0ED05 /* WCBuildStore */,
 				CAE6736A1CC804DD00E46EDF /* WCEasySettings */,
 				28E7A6ED1787D110003A9C5B /* Defaults.plist */,
 				CA32245B1CCAA0D100C5BEA7 /* iNDSDropboxTableViewController.h */,
 				CA32245C1CCAA0D100C5BEA7 /* iNDSDropboxTableViewController.m */,
-				CA68821B1CDC118500B0ED05 /* iNDSBuildStoreTableViewController.h */,
-				CA68821C1CDC118500B0ED05 /* iNDSBuildStoreTableViewController.m */,
 			);
 			name = Settings;
 			sourceTree = "<group>";
@@ -1043,6 +1038,7 @@
 				CA6E609B1CB0574B000B269D /* MobileCoreServices.framework */,
 				CA8EA1411C37C42E0082A3F8 /* MediaPlayer.framework */,
 				CABE38971C30FA9800BE8857 /* libsqlite3.tbd */,
+				CA908C161C239D0000B2A864 /* Fabric.framework */,
 				CA908C0E1C235AA000B2A864 /* Accelerate.framework */,
 				CA908C0C1C235A9B00B2A864 /* AVFoundation.framework */,
 				CA6614AF1BFF7D7800AAD7D4 /* libFlurry_7.0.0.a */,
@@ -1243,12 +1239,8 @@
 		BFCFE200176510DC000A70CF /* tinyxml */ = {
 			isa = PBXGroup;
 			children = (
-				BFCFE225176634C6000A70CF /* tinystr.cpp */,
-				BFCFE226176634C6000A70CF /* tinystr.h */,
 				BFCFE227176634C6000A70CF /* tinyxml.cpp */,
 				BFCFE228176634C6000A70CF /* tinyxml.h */,
-				BFCFE229176634C6000A70CF /* tinyxmlerror.cpp */,
-				BFCFE22A176634C6000A70CF /* tinyxmlparser.cpp */,
 			);
 			name = tinyxml;
 			sourceTree = "<group>";
@@ -1319,8 +1311,13 @@
 		CA031CFE1BEBE1A700EDE98D /* 7z */ = {
 			isa = PBXGroup;
 			children = (
+				59601A711CE4318600321EC1 /* 7z.h */,
+				59601A701CE41EA500321EC1 /* Bra.h */,
+				59601A6F1CE41E5C00321EC1 /* Bcj2.h */,
+				59601A6E1CE41E2100321EC1 /* 7zCrc.h */,
+				59601A6B1CE416CA00321EC1 /* Precomp.h */,
+				59601A651CE2E8ED00321EC1 /* 7zTypes.h */,
 				CA031D2F1BEBE35300EDE98D /* Util */,
-				CA031CFF1BEBE1EB00EDE98D /* 7z.h */,
 				CA031D001BEBE1EB00EDE98D /* 7zBuf.c */,
 				CA031D011BEBE1EB00EDE98D /* 7zBuf.h */,
 				CA031D021BEBE1EB00EDE98D /* 7zBuf2.c */,
@@ -1380,17 +1377,6 @@
 				CA32245F1CCD4C2400C5BEA7 /* iNDS.profdata */,
 			);
 			path = OptimizationProfiles;
-			sourceTree = "<group>";
-		};
-		CA6882211CDC194000B0ED05 /* WCBuildStore */ = {
-			isa = PBXGroup;
-			children = (
-				CA6882251CDC19B400B0ED05 /* WCBuildStoreClient.h */,
-				CA6882261CDC19B400B0ED05 /* WCBuildStoreClient.m */,
-				CA6882221CDC19A800B0ED05 /* WCBuildStoreAuthenticateViewController.h */,
-				CA6882231CDC19A800B0ED05 /* WCBuildStoreAuthenticateViewController.m */,
-			);
-			name = WCBuildStore;
 			sourceTree = "<group>";
 		};
 		CA6E60871CB05695000B269D /* AFNetworking */ = {
@@ -1586,12 +1572,16 @@
 		CABE38301C27E44800BE8857 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				CA168F401CD7D9D8001A5435 /* iNDSEmulatorOverlayView.h */,
+				CA168F411CD7D9D8001A5435 /* iNDSEmulatorOverlayView.m */,
 				CABE38341C27E4C200BE8857 /* iNDSSettingsTableViewController.h */,
 				CABE38351C27E4C200BE8857 /* iNDSSettingsTableViewController.m */,
 				CABE38371C2B2BA800BE8857 /* iNDSEmulationProfileTableViewController.h */,
 				CABE38381C2B2BA800BE8857 /* iNDSEmulationProfileTableViewController.m */,
 				CABE383D1C2FB4E300BE8857 /* iNDSProfileEditorTableViewController.h */,
 				CABE383E1C2FB4E300BE8857 /* iNDSProfileEditorTableViewController.m */,
+				CA168F3D1CD7D7E7001A5435 /* iNDSEmulatorButton.h */,
+				CA168F3E1CD7D7E7001A5435 /* iNDSEmulatorButton.m */,
 				CABE38A51C3445C300BE8857 /* Cheats */,
 			);
 			name = Settings;
@@ -1600,9 +1590,9 @@
 		CABE38421C30BFC600BE8857 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
-				CA48465C1CDF9BF2005030EF /* SharkfoodMuteSwitchDetector.h */,
-				CA48465D1CDF9BF2005030EF /* SharkfoodMuteSwitchDetector.m */,
-				CA48465F1CDFA47D005030EF /* mute.caf */,
+				59601A6C1CE4176D00321EC1 /* mute.caf */,
+				59601A661CE4167700321EC1 /* SharkfoodMuteSwitchDetector.h */,
+				59601A671CE4167700321EC1 /* SharkfoodMuteSwitchDetector.m */,
 				CA8EA13A1C375D860082A3F8 /* UITapticEngine.h */,
 				CA8EA13B1C375D870082A3F8 /* UIDevice+Private.h */,
 				CA8EA13C1C375D870082A3F8 /* UIDevice+Private.m */,
@@ -1755,6 +1745,11 @@
 				CLASSPREFIX = iNDS;
 				LastUpgradeCheck = 0700;
 				ORGANIZATIONNAME = iNDS;
+				TargetAttributes = {
+					BFCFE0EE1764FBD3000A70CF = {
+						DevelopmentTeam = EYJDE3N63W;
+					};
+				};
 			};
 			buildConfigurationList = BFCFE0EA1764FBD3000A70CF /* Build configuration list for PBXProject "iNDS" */;
 			compatibilityVersion = "Xcode 3.2";
@@ -1788,9 +1783,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CA5F11D91CE15F4F00AA1419 /* mute.caf in Resources */,
 				CAB2C4301CB2234300ED22BB /* cheats.rar in Resources */,
 				CAB2C4311CB2234300ED22BB /* cheats.7z in Resources */,
+				59601A6D1CE4176D00321EC1 /* mute.caf in Resources */,
 				28DA4A481787FD7F002236A4 /* Select.png in Resources */,
 				28DA4A52178802FB002236A4 /* RTrigger.png in Resources */,
 				28DA4A491787FD7F002236A4 /* Select@2x.png in Resources */,
@@ -1853,7 +1848,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				BFCFE18017650FB0000A70CF /* arm_instructions.cpp in Sources */,
-				CA5F11D81CE0EE7500AA1419 /* SharkfoodMuteSwitchDetector.m in Sources */,
 				BFCFE18117650FB0000A70CF /* ArmAnalyze.cpp in Sources */,
 				BFCFE18317650FB0000A70CF /* armcpu.cpp in Sources */,
 				BFCFE18417650FB0000A70CF /* ArmThreadedInterpreter.cpp in Sources */,
@@ -1863,7 +1857,6 @@
 				BFCFE18817650FB0000A70CF /* cp15.cpp in Sources */,
 				BFCFE18917650FB0000A70CF /* CpuBase.cpp in Sources */,
 				BFCFE18A17650FB0000A70CF /* debug.cpp in Sources */,
-				CA68821D1CDC118500B0ED05 /* iNDSBuildStoreTableViewController.m in Sources */,
 				BFCFE18B17650FB0000A70CF /* Disassembler.cpp in Sources */,
 				BFCFE18C17650FB0000A70CF /* driver.cpp in Sources */,
 				CAB2C4911CB5F29500ED22BB /* iNDSMicrophone.m in Sources */,
@@ -1900,6 +1893,7 @@
 				CA3224571CC9EF9700C5BEA7 /* xbrz.cpp in Sources */,
 				CA6E60991CB056A0000B269D /* AFURLResponseSerialization.m in Sources */,
 				BFCFE19C17650FB0000A70CF /* readwrite.cpp in Sources */,
+				CA168F421CD7D9D8001A5435 /* iNDSEmulatorOverlayView.m in Sources */,
 				4651B9C81C323B3300857FB6 /* iCadeReaderView.m in Sources */,
 				BFCFE19D17650FB0000A70CF /* render3D.cpp in Sources */,
 				CA031D2E1BEBE1EB00EDE98D /* Ppmd8Dec.c in Sources */,
@@ -1933,6 +1927,7 @@
 				CA031D291BEBE1EB00EDE98D /* LzmaDec.c in Sources */,
 				CAE673911CC824F900E46EDF /* WCEasySettingsOption.m in Sources */,
 				CAB2C40E1CB2033600ED22BB /* AppDelegate.m in Sources */,
+				CA168F3F1CD7D7E7001A5435 /* iNDSEmulatorButton.m in Sources */,
 				CA6E60981CB056A0000B269D /* AFURLRequestSerialization.m in Sources */,
 				BFCFE1B517651005000A70CF /* bilinear.cpp in Sources */,
 				BFCFE1B617651005000A70CF /* epx.cpp in Sources */,
@@ -1953,7 +1948,6 @@
 				CAE6738E1CC824F900E46EDF /* WCEasySettingsSlider.m in Sources */,
 				BFCFE1D717651076000A70CF /* dlditool.cpp in Sources */,
 				BFCFE1D817651076000A70CF /* emufat.cpp in Sources */,
-				CA6882241CDC19A800B0ED05 /* WCBuildStoreAuthenticateViewController.m in Sources */,
 				BFCFE1D917651076000A70CF /* FileMap.cpp in Sources */,
 				CA031CC91BEBDC4F00EDE98D /* mztools.c in Sources */,
 				BFCFE1DA17651076000A70CF /* guid.cpp in Sources */,
@@ -1985,13 +1979,10 @@
 				BFCFE222176634AF000A70CF /* libfat.cpp in Sources */,
 				BFCFE223176634AF000A70CF /* lock.cpp in Sources */,
 				8BEA097117872C320060B347 /* GLProgram.m in Sources */,
-				CA6882271CDC19B400B0ED05 /* WCBuildStoreClient.m in Sources */,
 				CAB2C4B71CB5F2C300ED22BB /* EZAudioFFT.m in Sources */,
 				BFCFE224176634AF000A70CF /* partition.cpp in Sources */,
-				BFCFE22B176634C6000A70CF /* tinystr.cpp in Sources */,
 				BFCFE22C176634C6000A70CF /* tinyxml.cpp in Sources */,
-				BFCFE22D176634C6000A70CF /* tinyxmlerror.cpp in Sources */,
-				BFCFE22E176634C6000A70CF /* tinyxmlparser.cpp in Sources */,
+				59601A681CE4167700321EC1 /* SharkfoodMuteSwitchDetector.m in Sources */,
 				BFCFE23C176634EE000A70CF /* slot1_none.cpp in Sources */,
 				BFCFE23D176634EE000A70CF /* slot1_r4.cpp in Sources */,
 				CA031D2C1BEBE1EB00EDE98D /* Ppmd7Dec.c in Sources */,
@@ -2226,7 +2217,7 @@
 				CODE_SIGN_ENTITLEMENTS = "";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1.6.0;
+				CURRENT_PROJECT_VERSION = 1.5.1.1;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)",
@@ -2259,7 +2250,7 @@
 					"-ObjC",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ApprenticeMediaLLC.iNDS;
+				PRODUCT_BUNDLE_IDENTIFIER = com.EpicDarknesGamer.iNDS;
 				PRODUCT_NAME = iNDS;
 				PROVISIONING_PROFILE = "";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2280,7 +2271,7 @@
 				CODE_SIGN_ENTITLEMENTS = "";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1.6.0;
+				CURRENT_PROJECT_VERSION = 1.5.1.1;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)",
@@ -2313,7 +2304,7 @@
 					"-ObjC",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ApprenticeMediaLLC.iNDS;
+				PRODUCT_BUNDLE_IDENTIFIER = com.EpicDarknesGamer.iNDS;
 				PRODUCT_NAME = iNDS;
 				PROVISIONING_PROFILE = "";
 				TARGETED_DEVICE_FAMILY = "1,2";

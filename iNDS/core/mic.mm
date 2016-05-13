@@ -62,14 +62,14 @@ u8 Mic_ReadSample(){
     
     int32_t availableBytes;
     u8 *stream = (u8 *)TPCircularBufferTail(buf, &availableBytes);
-    int32_t index = availableBytes > 4096 ? (3081/SampleRateModifier) : 0; // Skip when the buffer starts overflowing
+    int32_t index = availableBytes > 1024 ? 512 : 0; // Skip when the buffer starts overflowing
     if (availableBytes > 0) {
-        TPCircularBufferConsume(buf, (index + 1) * SampleRateModifier);
+        TPCircularBufferConsume(buf, (index + 1));
         // The ds mic is much less sensitive so the sound needs to be dampened
         s8 sample = (stream[index] - 128);
         
         //printf("Sample: %d -> %d\n", (stream[index] - 128), sample/5);
-        return sample / 1 + 128;
+        return sample / 5 + 128;
         
     } else {
 //#ifdef DEBUG
@@ -80,6 +80,7 @@ u8 Mic_ReadSample(){
         buf = microphone.buffer;
         return 128;
     }
+    
 }
 
 void mic_savestate(EMUFILE* os){
