@@ -200,6 +200,7 @@ enum VideoFilter : NSUInteger {
     [notificationCenter addObserver:self selector:@selector(screenChanged:) name:UIScreenDidDisconnectNotification object:nil];
     [notificationCenter addObserver:self selector:@selector(controllerActivated:) name:GCControllerDidConnectNotification object:nil];
     [notificationCenter addObserver:self selector:@selector(controllerDeactivated:) name:GCControllerDidDisconnectNotification object:nil];
+    [[NSUserDefaults standardUserDefaults] addObserver:self forKeyPath:@"mirrorDisplay" options:NSKeyValueObservingOptionNew context:NULL];
     
     if ([[GCController controllers] count] > 0) {
         [self controllerActivated:nil];
@@ -340,6 +341,13 @@ enum VideoFilter : NSUInteger {
     
 }
 
+-(void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary *)change context:(void *)context
+{
+    if([keyPath isEqual: @"mirrorDisplay"] && emuLoopLock) {
+        [self performSelector:@selector(screenChanged:)];
+    }
+}
+
 - (void)defaultsChanged:(NSNotification*)notification
 {
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
@@ -405,7 +413,7 @@ enum VideoFilter : NSUInteger {
     self.controllerContainerView.alpha = [[NSUserDefaults standardUserDefaults] floatForKey:@"controlOpacity"];
     self.startButton.alpha = [[NSUserDefaults standardUserDefaults] floatForKey:@"controlOpacity"];
     self.selectButton.alpha = [[NSUserDefaults standardUserDefaults] floatForKey:@"controlOpacity"];
-    if ([UIScreen screens].count > 1) {
+    if ([UIScreen screens].count > 1 && ![[NSUserDefaults standardUserDefaults] boolForKey:@"mirrorDisplay"]) {
         CGSize screenSize = [UIScreen screens][1].bounds.size;
         CGSize viewSize = CGSizeMake(MIN(screenSize.width, screenSize.height * 1.333), MIN(screenSize.width, screenSize.height * 1.333) * 0.75);
         glkView[0].frame = CGRectMake(screenSize.width/2 - viewSize.width/2, screenSize.height/2 - viewSize.height/2, viewSize.width, viewSize.height);
@@ -417,12 +425,13 @@ enum VideoFilter : NSUInteger {
 {
     EMU_closeRom();
     [[NSNotificationCenter defaultCenter] removeObserver:self];
+    [[NSUserDefaults standardUserDefaults] removeObserver:self forKeyPath:@"mirrorDisplay"];
 }
 
 - (void)screenChanged:(NSNotification*)notification
 {
     [self pauseEmulation];
-    if ([UIScreen screens].count > 1) {
+    if ([UIScreen screens].count > 1 && ![[NSUserDefaults standardUserDefaults] boolForKey:@"mirrorDisplay"]) {
         UIScreen *extScreen = [UIScreen screens][1];
         extScreen.currentMode = extScreen.availableModes[0];
         extWindow = [[UIWindow alloc] initWithFrame:extScreen.bounds];
@@ -468,7 +477,7 @@ enum VideoFilter : NSUInteger {
     //self.context.multiThreaded = YES;
     NSLog(@"Is multi: %d", self.context.isMultiThreaded);
     
-    if ([UIScreen screens].count > 1) {
+    if ([UIScreen screens].count > 1 && ![[NSUserDefaults standardUserDefaults] boolForKey:@"mirrorDisplay"]) {
         UIScreen *extScreen = [UIScreen screens][1];
         extScreen.currentMode = extScreen.availableModes[0];
         extWindow = [[UIWindow alloc] initWithFrame:extScreen.bounds];
